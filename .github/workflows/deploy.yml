@@ -31,10 +31,9 @@ jobs:
           done
           ls -la . sm
       - name: Build
-        env:
-          WM_BASE: ${{ vars.WM_BASE }}
-          WM_SITE_URL: ${{ vars.WM_SITE_URL }}
-        run: python3 build_site.py --local
+        run: |
+          set -a; . ./site.env; set +a
+          python3 build_site.py --local
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
