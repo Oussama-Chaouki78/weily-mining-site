@@ -11,7 +11,7 @@ from ar import AR
 
 BASE = os.environ.get("WM_BASE", "").rstrip("/")          # ex. /weily-mining-site pour la préversion GitHub Pages, vide sur weilymining.com
 SITE_URL = os.environ.get("WM_SITE_URL", "https://weilymining.com").rstrip("/")
-FORM_ENDPOINT = "https://formsubmit.co/ajax/castor.coujy@gmail.com"   # vide = formulaire désactivé
+FORM_ENDPOINT = "https://formsubmit.co/ajax/contact@weilymining.com"   # vide = formulaire désactivé
 LOCAL = "--local" in sys.argv
 
 cc = OpenCC("s2tw")
