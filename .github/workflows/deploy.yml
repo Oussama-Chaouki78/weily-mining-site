@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -19,9 +19,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install opencc-python-reimplemented
-      - name: Photos (copie depuis l'ancien site si absentes du dépôt)
+      - name: Photos (copiées une fois depuis l'ancien site, puis conservées dans le dépôt)
         run: |
-          if [ ! -d images ] || [ -z "$(ls -A images 2>/dev/null)" ]; then sh fetch_images.sh; fi
+          if [ ! -d images ] || [ -z "$(ls -A images 2>/dev/null)" ]; then
+            sh fetch_images.sh
+            git config user.name "Oussama Chaouki"
+            git config user.email "Oussama-Chaouki78@users.noreply.github.com"
+            git add images
+            git commit -m "Photos du site copiées dans le dépôt [skip ci]"
+            git push
+          fi
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
           cd images
           mkdir -p sm

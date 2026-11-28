@@ -11,7 +11,8 @@ Site statique en 7 langues (fr, en, zh-tw, zh-cn, ru, hi, ar), une adresse par l
 - `build.py`, `out/` : les blocs HTML utilisés dans GoDaddy (version actuelle)
 
 ## Fonctionnement
-- Chaque push sur `main` lance le workflow GitHub Actions : copie et redimensionnement des photos, génération des pages, déploiement sur GitHub Pages.
+- Chaque push sur `main` lance le workflow GitHub Actions : redimensionnement des photos, génération des pages, déploiement sur GitHub Pages.
+- Les photos sont dans `images/` (copiées une fois depuis l'ancien site). Pour en ajouter ou en remplacer, déposer le fichier dans `images/`.
 - `site.env` : `WM_BASE` (`/weily-mining-site` tant que le site est servi sous github.io, vide une fois sur weilymining.com) et `WM_SITE_URL`.
 - Le formulaire envoie via FormSubmit vers l'adresse définie dans `FORM_ENDPOINT` (`build_site.py`). La première soumission déclenche un mail d'activation à cette adresse.
 
