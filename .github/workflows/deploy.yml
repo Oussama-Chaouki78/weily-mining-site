@@ -1,0 +1,49 @@
+name: Build and deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install opencc-python-reimplemented
+      - name: Photos (copie depuis l'ancien site si absentes du dépôt)
+        run: |
+          if [ ! -d images ] || [ -z "$(ls -A images 2>/dev/null)" ]; then sh fetch_images.sh; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          cd images
+          mkdir -p sm
+          for f in *.*; do
+            convert "$f" -auto-orient -resize '800x800>' -quality 78 "sm/$f"
+            convert "$f" -auto-orient -resize '1920x1920>' -quality 82 "$f"
+          done
+          ls -la . sm
+      - name: Build
+        env:
+          WM_BASE: ${{ vars.WM_BASE }}
+          WM_SITE_URL: ${{ vars.WM_SITE_URL }}
+        run: python3 build_site.py --local
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
